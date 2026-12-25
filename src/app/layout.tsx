@@ -1,19 +1,16 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans, Syne } from 'next/font/google';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/syne';
 import './globals.css';
 import { site } from '@/lib/site';
 import { scrollInitScript, themeInitScript } from '@/lib/theme-script';
-import { cn } from '@/lib/utils';
 import Providers from '@/components/providers';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import Cursor from '@/components/motion/cursor';
 import AmbientCanvas from '@/components/3d/ambient-canvas';
-
-const display = Syne({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
-const editorial = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-editorial', display: 'swap' });
-const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 const title = `${site.displayName} — ${site.role}`;
 
@@ -47,7 +44,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn('dark', display.variable, editorial.variable, sans.variable, mono.variable)}>
+    <html lang="en" suppressHydrationWarning className="dark">
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript + scrollInitScript }} />
         <noscript>

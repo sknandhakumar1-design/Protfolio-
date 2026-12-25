@@ -9,6 +9,12 @@
    ========================================================================== */
 @layer base {
   :root {
+    /* — Typography · self-hosted variable fonts — */
+    --font-display: 'Syne Variable';
+    --font-editorial: 'Plus Jakarta Sans Variable';
+    --font-sans: 'Inter Variable';
+    --font-mono: 'JetBrains Mono Variable';
+
     /* — Colour · light ("Architectural Concrete & Cobalt") — */
     --background: 48 20% 95%;         /* #F5F4F0 */
     --background-2: 0 0% 100%;        /* #FFFFFF */
