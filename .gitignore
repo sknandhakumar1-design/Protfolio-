@@ -1,0 +1,58 @@
+# dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js & build outputs
+.next/
+out/
+dist/
+build/
+
+# environment files
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.*
+!.env.example
+
+# logs & temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# secrets & keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editor / IDE files
+.vscode/
+.idea/
+
+# deployment metadata
+.vercel/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

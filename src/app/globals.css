@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   DESIGN TOKENS
+   Colours are HSL triples so Tailwind opacity modifiers work (bg-primary/10).
+   Light is the base; `.dark` on <html> switches the palette.
+   ========================================================================== */
+@layer base {
+  :root {
+    /* — Colour · light ("Architectural Concrete & Cobalt") — */
+    --background: 48 20% 95%;         /* #F5F4F0 */
+    --background-2: 0 0% 100%;        /* #FFFFFF */
+    --surface: 45 14% 91%;
+    --surface-2: 45 10% 86%;
+    --foreground: 225 18% 6%;         /* #0A0B0E */
+    --muted-foreground: 225 8% 38%;
+    --subtle-foreground: 225 6% 46%;
+    --border: 40 10% 84%;
+    --border-strong: 40 8% 72%;
+    --primary: 199 89% 40%;           /* crisp cobalt-cyan #0284C7 */
+    --primary-foreground: 0 0% 100%;
+    --accent: 171 77% 36%;            /* deep teal-emerald */
+    --accent-foreground: 0 0% 100%;
+    --ring: 199 89% 40%;
+
+    /* — Elevation — */
+    --shadow-sm: 0 1px 2px hsl(225 20% 10% / 0.06);
+    --shadow-md: 0 8px 24px -8px hsl(225 20% 10% / 0.12), 0 2px 6px hsl(225 20% 10% / 0.05);
+    --shadow-lg: 0 32px 64px -24px hsl(225 30% 10% / 0.18), 0 8px 16px -8px hsl(225 20% 10% / 0.08);
+
+    /* — Layout — */
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --section-y: clamp(3.25rem, 6vw, 5.25rem);
+    --container: 1440px;
+    --header-h: 4.5rem;
+
+    /* — Radius — */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    /* — Motion — */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --duration-fast: 150ms;
+    --duration-base: 300ms;
+    --duration-slow: 600ms;
+
+    /* — Texture — */
+    --grain-opacity: 0.025;
+
+    color-scheme: light;
+  }
+
+  .dark {
+    /* — Colour · dark ("Obsidian & Electric Cyan") — */
+    --background: 240 17% 2%;         /* #050507 true obsidian */
+    --background-2: 228 16% 6%;       /* #0D0E12 */
+    --surface: 228 15% 9%;            /* #13151B */
+    --surface-2: 228 13% 14%;
+    --foreground: 40 16% 95%;         /* #F4F3F0 */
+    --muted-foreground: 225 8% 62%;
+    --subtle-foreground: 225 6% 48%;
+    --border: 228 14% 14%;
+    --border-strong: 228 12% 23%;
+    --primary: 199 95% 60%;           /* electric cyan #38BDF8 */
+    --primary-foreground: 240 17% 2%;
+    --accent: 171 77% 64%;            /* mint-teal #5EEAD4 */
+    --accent-foreground: 240 17% 2%;
+    --ring: 199 95% 60%;
+
+    --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.5);
+    --shadow-md: 0 8px 24px -8px hsl(0 0% 0% / 0.6), 0 0 0 1px hsl(0 0% 100% / 0.04);
+    --shadow-lg: 0 32px 64px -24px hsl(0 0% 0% / 0.78), 0 0 0 1px hsl(0 0% 100% / 0.05);
+
+    --grain-opacity: 0.04;
+
+    color-scheme: dark;
+  }
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: var(--header-h);
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.28);
+    color: hsl(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.lenis) {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Lenis — recommended base styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ==========================================================================
+   COMPONENTS
+   ========================================================================== */
+@layer components {
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--duration-slow) var(--ease-out-expo);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+    background-position: 0% 100%;
+  }
+
+  .eyebrow {
+    @apply font-mono text-eyebrow uppercase text-muted-foreground;
+  }
+
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: -50%;
+    z-index: 100;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .scroll-word {
+    color: color-mix(in srgb, hsl(var(--foreground)) calc(var(--p, 1) * 100%), hsl(var(--muted-foreground)));
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+/* ==========================================================================
+   THEME TRANSITION (View Transitions API — circular reveal from the toggle)
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
