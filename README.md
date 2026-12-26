@@ -143,7 +143,7 @@ This project can be deployed to Vercel as a Next.js static export:
 ## Customization Notes
 
 - **Resume download:** Place your PDF inside `public/` and update `resumeUrl` in `src/lib/site.ts`.
-- **LinkedIn URL:** Update the LinkedIn entry in `src/lib/site.ts` with your exact profile URL.
+- **LinkedIn URL:** Configured in `src/lib/site.ts` (`https://www.linkedin.com/in/nandha-kumar-s-k-9a8097321/`).
 - **Certifications:** Add verified entries to `certifications` in `src/lib/data.ts` to render them automatically inside the Journey section.
 
 ## Contact

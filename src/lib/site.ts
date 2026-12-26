@@ -28,8 +28,7 @@ export const site = {
 
   socials: [
     { label: 'GitHub', href: 'https://github.com/sknandhakumar1-design' },
-    // Replace with your exact LinkedIn profile URL once available.
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nandha-kumar-s-k-9a8097321/' },
   ],
 } as const;
 
